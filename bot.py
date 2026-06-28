@@ -1,10 +1,12 @@
+import os
+
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 from openai import OpenAI
 
 # 🔑 CONFIGURACIÓN GROQ
-TELEGRAM_TOKEN = "TU_CLAVE_AQUI"
-GROQ_API_KEY = "TU_CLAVE_AQUI"
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 client = OpenAI(
     api_key=GROQ_API_KEY,
